@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đấu trường 20 câu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ee;--sf:#fff;--ink:#14231c;--mut:#5b6b62;--ac:#1f5d46;--ac2:#e3efe8;--red:#c8372d;--gold:#b7860b;--ok:#1d7a46;--ln:#cfd9d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a15;--sf:#172720;--ink:#e8efe9;--mut:#9db0a5;--ac:#5fc79a;--ac2:#1f3a2e;--red:#ff7a6e;--gold:#e8b93c;--ok:#5fd08f;--ln:#2c4237;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a15;--sf:#172720;--ink:#e8efe9;--mut:#9db0a5;--ac:#5fc79a;--ac2:#1f3a2e;--red:#ff7a6e;--gold:#e8b93c;--ok:#5fd08f;--ln:#2c4237;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1200px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 300px;gap:16px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+h1{font-size:1.1rem;margin:0}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.chip{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--ac2);color:var(--ac);font-weight:600;font-size:.85rem}
+.chip.gold{background:var(--gold);color:#fff}
+.rule{color:var(--mut);font-size:.9rem;margin:6px 0 14px}
+.q{font-size:1.35rem;font-weight:600;line-height:1.4;margin:10px 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--ln);border-radius:10px;margin-bottom:9px;font-size:1.05rem}
+.opt b{min-width:26px;height:26px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-size:.9rem;flex:none}
+.opt.right{border-color:var(--ok);background:var(--ac2)}.opt.dim{opacity:.45}
+.exp{margin-top:12px;padding:12px 14px;border-left:4px solid var(--ok);background:var(--ac2);border-radius:6px;font-size:.95rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:8px;padding:8px 14px}
+button.p{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}button.on:disabled{opacity:1}.jg.h{display:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.timer{font-size:2rem;font-weight:800;min-width:64px;font-variant-numeric:tabular-nums}.timer.low{color:var(--red)}
+.sb{list-style:none;margin:0;padding:0}
+.sb li{display:flex;justify-content:space-between;gap:8px;padding:8px 4px;border-bottom:1px solid var(--ln)}
+.sb li:last-child{border:0}.sb .s{font-weight:800;font-variant-numeric:tabular-nums}
+.sb .rk{color:var(--mut);font-size:.8rem}.sb .fin{color:var(--gold);font-size:.8rem}
+.sc{display:grid;gap:6px;margin-top:14px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln)}
+.row .bets button,.row .jg button{padding:5px 10px}
+.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}.on.bad{background:var(--red);border-color:var(--red);color:#fff}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:14px 0}
+input{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--ln);padding:6px;text-align:left}
+.win{font-size:1.6rem;font-weight:800;color:var(--gold)}
+:root{--bg:#eaf0f6;--sf:#fff;--ink:#12263a;--mut:#55697c;--ac:#1d5f8a;--ac2:#e1edf7;--red:#c43d3d;--gold:#b8860b;--ok:#1b7f55;--ln:#cbd7e3}
+:root[data-theme="dark"]{--bg:#0e1b2a;--sf:#162a3f;--ink:#e9f1f8;--mut:#9fb4c8;--ac:#6cb8f0;--ac2:#1c3650;--red:#ff8a80;--gold:#f0c24b;--ok:#5fd6a0;--ln:#2b4560}
+.brand{display:flex;align-items:center;gap:12px;font-size:1.4rem}.logo{width:44px;height:44px;object-fit:contain;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const R=[0,
+{n:"Vòng 1 – Khởi động",r:"Mỗi câu đúng +10 điểm."},
+{n:"Vòng 2 – Đặt cược",r:"Mỗi đội cược 10/20/30 trước khi xem câu hỏi. Đúng +cược, sai −cược."},
+{n:"Vòng 3 – Bẫy & twist",r:"Mỗi câu đúng +20 (sai không trừ). Câu 15 là câu hỏi vàng: đúng +40, sai −20."},
+{n:"Vòng 4 – Chung kết",r:"Chỉ 3 đội dẫn đầu được cược 10/20/30. Câu 19 và 20 nhân đôi điểm cược."}];
+const Q=[
+[1,"Hội nghị nào của Ban Chấp hành Trung ương Đảng đã phát động kháng chiến chống Mỹ, cứu nước trên phạm vi toàn quốc và hạ quyết tâm chiến lược “đánh thắng giặc Mỹ xâm lược”?",["Hội nghị Trung ương 9 (12/1963)","Hội nghị Trung ương 13 (1/1967)","Hội nghị Trung ương 11 (3/1965) và 12 (12/1965)","Hội nghị Trung ương 21 (7/1973)"],2,"Hội nghị 11 và 12 phát động kháng chiến toàn quốc. Hội nghị 13 mở mặt trận ngoại giao; Hội nghị 21 xác định con đường bạo lực cách mạng."],
+[1,"Trong Tổng tiến công và nổi dậy Tết Mậu Thân 1968, quân dân ta ở Huế làm chủ hầu hết thành phố và giữ vững trận địa trong bao lâu?",["25 ngày đêm","12 ngày đêm","30 ngày đêm","21 ngày đêm"],0,"Giữ vững suốt 25 ngày đêm; chính quyền cách mạng được thành lập và Liên minh các lực lượng dân tộc, dân chủ và hòa bình ra đời."],
+[1,"Hội nghị Pari về Việt Nam chính thức bắt đầu từ ngày nào?",["28/1/1967","1/11/1968","27/1/1973","13/5/1968"],3,"Bắt đầu 13/5/1968, kéo dài đến Hiệp định 27/1/1973. Ngày 1/11/1968 là ngày Mỹ chấm dứt ném bom miền Bắc."],
+[1,"Sau khi Chủ tịch Hồ Chí Minh qua đời (2/9/1969), ai được Quốc hội khóa III bầu làm Chủ tịch nước VNDCCH ngày 23/9/1969?",["Nguyễn Lương Bằng","Tôn Đức Thắng","Phạm Hùng","Trần Văn Trà"],1,"Tôn Đức Thắng làm Chủ tịch nước, Nguyễn Lương Bằng làm Phó Chủ tịch. Phạm Hùng và Trần Văn Trà chỉ đạo chiến trường miền Nam."],
+[1,"Chiến dịch Hồ Chí Minh giải phóng Sài Gòn – Gia Định bắt đầu vào ngày nào?",["10/3/1975","30/4/1975","26/4/1975","6/1/1975"],2,"Bắt đầu 26/4, toàn thắng 30/4/1975. 10/3 là mở màn Tây Nguyên; 6/1 là Phước Long."],
+[2,"Theo phương châm đấu tranh theo từng vùng của Đảng, cặp nào sau đây ghép ĐÚNG?",["Vùng đô thị – lấy đấu tranh chính trị là chủ yếu","Vùng rừng núi – lấy đấu tranh chính trị là chủ yếu","Vùng nông thôn đồng bằng – chỉ dùng đấu tranh vũ trang","Vùng đô thị – lấy đấu tranh vũ trang là chủ yếu"],0,"Rừng núi: vũ trang là chủ yếu; đồng bằng: kết hợp vũ trang và chính trị; đô thị: chính trị là chủ yếu."],
+[2,"Vì sao Hội nghị Trung ương 11 và 12 khẳng định Mỹ không thể cứu vãn tình thế bế tắc ở miền Nam bằng “Chiến tranh cục bộ”?",["Mỹ đã cạn kiệt vũ khí, không thể đưa thêm quân","So sánh lực lượng đã thay đổi hoàn toàn có lợi cho ta","Quân đội Sài Gòn đã tan rã trước khi Mỹ đổ bộ","Cuộc chiến này được đề ra trong thế thua, thế bị động nên chứa đầy mâu thuẫn chiến lược"],3,"Dù Mỹ đưa hàng chục vạn quân, so sánh lực lượng vẫn không thay đổi lớn; nhưng chiến tranh được đề ra trong thế thua nên bế tắc về chiến lược."],
+[2,"Miền Bắc “chuyển hướng kinh tế, tiếp tục xây dựng chủ nghĩa xã hội trong hoàn cảnh có chiến tranh” là nét đặc biệt chưa có tiền lệ. Điều đó thể hiện gì?",["Tạm dừng xây dựng CNXH để dồn lực cho quân sự","Vừa chống chiến tranh phá hoại, vừa sản xuất và xây dựng tiềm lực, bảo đảm chi viện miền Nam","Chuyển toàn bộ kinh tế sang dựa vào viện trợ nước ngoài","Chỉ giữ nông nghiệp, ngừng công nghiệp và giáo dục"],1,"Sơ tán, phân tán nhà máy, phát triển công nghiệp địa phương; nông nghiệp, giáo dục, y tế vẫn phát triển: “vừa sản xuất, vừa chiến đấu”."],
+[2,"Để chống “Việt Nam hóa chiến tranh” và “Đông Dương hóa chiến tranh”, năm 1971 quân dân ta phối hợp với nhân dân Lào và Campuchia đánh bại các cuộc hành quân của Mỹ – ngụy. Cặp “cuộc hành quân – địa bàn” nào sau đây ghép ĐÚNG?",["“Toàn thắng 1-1971” – Đường 9, Nam Lào; “Lam Sơn 719” – Đông Bắc Campuchia","“Lam Sơn 719” – Cánh Đồng Chum, Xiêng Khoảng; “Toàn thắng 1-1971” – Đường 9, Nam Lào","“Lam Sơn 719” – Đường 9, Nam Lào; “Toàn thắng 1-1971” – Đông Bắc Campuchia","“Lam Sơn 719” – Đông Bắc Campuchia; phản công Cánh Đồng Chum – Xiêng Khoảng (1971)"],2,"Năm 1971, ta đánh bại “Lam Sơn 719” ở Đường 9 – Nam Lào và đập tan “Toàn thắng 1-1971” ở Đông Bắc Campuchia. Cuộc phản công ở Cánh Đồng Chum – Xiêng Khoảng diễn ra từ đầu năm 1970. Thắng lợi làm suy yếu quân đội Sài Gòn, góp phần đánh bại “Việt Nam hóa chiến tranh” và “Đông Dương hóa chiến tranh”, thể hiện sức mạnh đoàn kết ba nước."],
+[2,"Nội dung nào sau đây thuộc nhóm điều khoản QUÂN SỰ của Hiệp định Pari 1973?",["Ngừng bắn; Mỹ rút hết quân trong 60 ngày; chấm dứt bắn phá miền Bắc, tháo gỡ mìn","Thành lập Hội đồng quốc gia hòa giải, hòa hợp dân tộc","Tổ chức tổng tuyển cử tự do ở miền Nam","Hoa Kỳ đóng góp hàn gắn vết thương chiến tranh ở VNDCCH"],0,"Hội đồng hòa giải và tổng tuyển cử thuộc nhóm nội bộ miền Nam; hàn gắn vết thương chiến tranh thuộc nhóm điều khoản cuối."],
+[3,"Điều nào sau đây KHÔNG đúng về chiến lược “Chiến tranh đặc biệt” (1961–1965)?",["Triển khai dưới thời Kennơdi, là bộ phận của chiến lược “Phản ứng linh hoạt”","Quân chiến đấu Mỹ và đồng minh trực tiếp tham chiến, đóng vai trò chủ yếu; quân Sài Gòn chỉ hỗ trợ","Công thức “cố vấn, vũ khí Mỹ và quân chủ lực Việt Nam Cộng hòa”","Kế hoạch bình định trong 18 tháng, dự định lập 17.000 ấp chiến lược"],1,"Đặc điểm ở phương án B là của “Chiến tranh cục bộ” (từ 1965)."],
+[3,"Tính tổng thể, hậu phương miền Bắc đã bảo đảm cho chiến trường miền Nam tỉ lệ nào?",["70% bộ đội chủ lực, 80% vũ khí và lương thực, 65% thực phẩm","65% bộ đội chủ lực, 70% vũ khí và lương thực, 80% thực phẩm","80% bộ đội chủ lực, 70% vũ khí và lương thực, 65% thực phẩm","80% bộ đội chủ lực, 65% vũ khí và lương thực, 70% thực phẩm"],2,"80% bộ đội chủ lực, 70% vũ khí và lương thực, 65% thực phẩm. Các phương án khác chỉ hoán đổi số liệu."],
+[3,"Trong 12 ngày đêm “Điện Biên Phủ trên không” (18–30/12/1972), quân dân miền Bắc bắn rơi bao nhiêu máy bay Mỹ?",["84 máy bay, trong đó có 34 B.52 và 5 F.111A","4.181 máy bay, trong đó có 34 B.52","84 máy bay, trong đó có 43 B.52","271 máy bay, trong đó có 34 B.52"],0,"84 máy bay (34 B.52, 5 F.111A), bắt 43 giặc lái. 4.181 máy bay và 271 tàu chiến là kết quả cả hai lần chống phá hoại."],
+[3,"Sắp xếp theo thứ tự thời gian: (1) Mỹ chấm dứt đánh phá miền Bắc; (2) Hội nghị TW 13 mở mặt trận ngoại giao; (3) Chủ tịch Hồ Chí Minh qua đời; (4) Tổng tiến công Tết Mậu Thân.",["(4) – (2) – (1) – (3)","(2) – (4) – (3) – (1)","(1) – (2) – (4) – (3)","(2) – (4) – (1) – (3)"],3,"28/1/1967 → 31/1/1968 → 1/11/1968 → 2/9/1969."],
+[3,"Khẳng định nào đúng về cuộc tiến công chiến lược Xuân – Hè 1972?",["Chiến trường chính là Đông Nam Bộ, ta giải phóng thị xã An Lộc","Ba mặt trận (Trị Thiên Huế, Bắc Tây Nguyên, Đông Nam Bộ); chiến trường chính là Quảng Trị, ta giải phóng toàn bộ tỉnh","Mở màn bằng Chiến dịch Tây Nguyên với đòn đột phá Buôn Ma Thuột","Diễn ra chủ yếu ở Bắc Tây Nguyên, ta giải phóng thị xã Kon Tum"],1,"Chiến trường chính là Quảng Trị. Ta không lấy nổi An Lộc; Chiến dịch Tây Nguyên (10/3/1975) thuộc mùa Xuân 1975."],
+[4,"Tết Mậu Thân 1968 lấy đô thị làm hướng chính, nhưng Hội nghị TW 18 (1/1970) lại lấy nông thôn làm hướng tiến công chính. Nguyên nhân nào đúng nhất?",["Các đô thị đã được giải phóng hoàn toàn","Mỹ đã rút hết quân khỏi đô thị","Đảng từ bỏ kết hợp đấu tranh quân sự với chính trị","Mỹ – ngụy đẩy mạnh “Việt Nam hóa chiến tranh”, bình định cấp tốc ở nông thôn gây cho ta nhiều tổn thất; cần đẩy lùi bình định, phát triển ba thứ quân"],3,"Bình định cấp tốc 1969–1970 gây khó khăn, tổn thất cho ta nên nông thôn trở thành hướng chính."],
+[4,"Từ hạn chế sau Tết Mậu Thân (tiếp tục đánh đô thị khi mất bất ngờ) và biểu hiện chủ quan, duy ý chí ở miền Bắc, bài học lãnh đạo nào đúng đắn nhất?",["Đánh giá sát thực tế so sánh lực lượng; kịp thời rút kinh nghiệm, điều chỉnh chủ trương khi điều kiện thay đổi","Chỉ tiến công khi lực lượng ta mạnh gấp nhiều lần địch","Không bao giờ mở tiến công quy mô lớn vào đô thị","Giữ nguyên quyết tâm, hạn chế điều chỉnh để giữ ý chí chiến đấu"],0,"Việc tiếp tục đánh đô thị sau Mậu Thân bị đánh giá là “sai lầm về chỉ đạo chiến lược”; cần đánh giá sát thực tế và điều chỉnh kịp thời."],
+[4,"Đến năm 1967, Mỹ đưa hơn 48 vạn quân viễn chinh và chư hầu vào miền Nam, tương quan lực lượng trên chiến trường nghiêng về phía Mỹ, nhưng Hội nghị Trung ương 11 và 12 vẫn hạ quyết tâm “đánh thắng giặc Mỹ xâm lược”. Căn cứ nào sau đây giải thích đúng nhất quyết tâm đó?",["Quân số và khối lượng bom đạn của Mỹ đã bắt đầu suy giảm ngay từ khi quân Mỹ đổ bộ Đà Nẵng (8/3/1965)","Tương quan lực lượng đã nghiêng hẳn về phía ta nhờ sự giúp đỡ trực tiếp bằng quân đội của các nước xã hội chủ nghĩa","Đảng không nhìn vào khối lượng bom đạn mà nhìn vào sự bế tắc trong nền tảng chiến lược của địch: “Chiến tranh cục bộ” được đề ra trong thế thua, thế thất bại và bị động, chứa đầy mâu thuẫn chiến lược nên Mỹ không thể cứu vãn tình thế; còn ta có đủ điều kiện và sức mạnh để đánh thắng Mỹ","Mỹ đã bắt đầu thương lượng rút quân từ năm 1965 nên cuộc kháng chiến chỉ cần giữ vững thế phòng ngự"],2,"Theo Hội nghị Trung ương 11 (3/1965) và 12 (12/1965), “Chiến tranh cục bộ” là chiến tranh xâm lược thực dân mới, được đề ra trong thế thua, thế thất bại và bị động nên chứa đầy mâu thuẫn về chiến lược; Mỹ không thể cứu vãn tình thế, còn ta có đủ điều kiện và sức mạnh để đánh Mỹ và thắng Mỹ. Điểm nút: Đảng không nhìn vào khối lượng bom đạn mà nhìn vào sự bế tắc trong nền tảng chiến lược của kẻ thù."],
+[4,"Cặp “biểu hiện – kinh nghiệm lãnh đạo” nào ghép ĐÚNG theo bốn kinh nghiệm của Đảng?",["Khẩu hiệu “Tất cả để đánh thắng giặc Mỹ xâm lược” – Kinh nghiệm 4","Ba mũi giáp công, ba vùng chiến lược, ba thứ quân, “vừa đánh vừa đàm” – Kinh nghiệm 2 (phương pháp đấu tranh đúng đắn, sáng tạo)","Trung ương Cục, Quân giải phóng, Mặt trận Dân tộc giải phóng – Kinh nghiệm 3","Quyết tâm hai bước, nắm bắt thời cơ qua Mậu Thân, Xuân – Hè 1972 – Kinh nghiệm 1"],1,"Khẩu hiệu thuộc KN1; Trung ương Cục, Quân giải phóng, Mặt trận thuộc KN4; quyết tâm hai bước và nắm thời cơ thuộc KN3."],
+[4,"Phương châm ngoại giao Hồ Chí Minh “dĩ bất biến, ứng vạn biến” được vận dụng ở Hội nghị Pari như thế nào?",["Giữ nguyên mọi yêu sách từ đầu đến cuối","Nhượng bộ các nước lớn để nhanh kết thúc đàm phán","Chỉ dựa vào ngoại giao, không cần thực lực chiến trường","Kiên định độc lập, tự chủ, vì lợi ích dân tộc (bất biến); linh hoạt tạo thời cơ, chủ động tấn công ngoại giao, kết thúc khi điều kiện chín muồi (vạn biến)"],3,"Kiên định đường lối độc lập tự chủ, linh hoạt tạo thời cơ và kết thúc đàm phán khi điều kiện chín muồi."]];
+const L="ABCD";
+document.documentElement.dataset.theme='light';
+const SVGL='<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Logo"><circle cx="24" cy="24" r="22" fill="var(--ac)"/><circle cx="24" cy="24" r="14" fill="none" stroke="var(--sf)" stroke-width="2.5"/><circle cx="24" cy="24" r="6" fill="var(--gold)"/></svg>';
+const LOGO='<img class="logo" src="logo.png" alt="Logo" onerror="this.outerHTML=SVGL">';
+const TG='<button onclick="th()">Sáng / Tối</button>';
+function th(){const d=document.documentElement;d.dataset.theme=d.dataset.theme=='dark'?'light':'dark'}
+const NN=[1,2,3,4,5,6,8,9,10];
+let S={teams:NN.map(k=>({n:"Nhóm "+k,s:100})),qi:-1,ph:0,m:[],fin:[],t:15,iv:null};
+const $=id=>document.getElementById(id);
+function bet(q){return q[0]==2||q[0]==4}
+function delta(q,i){const m=S.m[i];if(m.r===null)return 0;
+ if(q[0]==1)return m.r?10:0;
+ if(q[0]==2)return m.r?m.b:-m.b;
+ if(q[0]==3)return S.qi==14?(m.r?40:-20):(m.r?20:0);
+ if(!S.fin.includes(i))return 0;const x=S.qi>=18?2:1;return m.r?m.b*x:-m.b*x}
+function setup(){clearInterval(S.iv);$("app").innerHTML=`<header><h1 class="brand">${LOGO}Đấu trường 20 câu</h1>${TG}</header>
+<div class="card" style="grid-column:1/-1"><h2 style="margin-top:0">Chuẩn bị</h2><p class="rule">Đặt tên 9 đội (mỗi đội bắt đầu với 100 điểm), rồi bắt đầu. Mỗi câu: đọc câu hỏi → đếm giờ → hiện đáp án → chấm đội đúng/sai.</p>
+<div class="setup">${S.teams.map((t,i)=>`<input id="tn${i}" value="${t.n}" aria-label="Tên đội ${i+1}">`).join("")}</div>
+<button class="p" onclick="start()">Bắt đầu trận đấu</button></div>`}
+function start(){S.teams.forEach((t,i)=>{t.n=$("tn"+i).value.trim()||"Nhóm "+NN[i];t.s=100});S.qi=0;S.ph=0;S.fin=[];reset();render()}
+function reset(){S.m=S.teams.map(()=>({r:null,b:10}));S.t=15;S.ph=0;clearInterval(S.iv)}
+function board(){const o=S.teams.map((t,i)=>({...t,i,k:S.teams.filter(u=>u.s>t.s).length+1})).sort((a,b)=>b.s-a.s);
+ return `<aside class="card"><h2 style="margin:0 0 6px;font-size:1rem">Bảng điểm</h2><ol class="sb">${o.map((t,k)=>`<li><span>${t.n} <span class="rk">hạng ${t.k}</span> ${S.fin.includes(t.i)&&S.qi>=15?'<span class="fin">chung kết</span>':''}</span><span class="s">${t.s}</span></li>`).join("")}</ol></aside>`}
+function render(){
+ if(S.qi>=20)return end();
+ const q=Q[S.qi],r=R[q[0]],gold=S.qi==14;
+ if(S.qi==15&&!S.fin.length){const sc=S.teams.map(t=>t.s).sort((a,b)=>b-a)[2];S.fin=S.teams.map((t,i)=>t.s>=sc?i:-1).filter(i=>i>=0)}
+ const rev=S.ph>=2,hid=bet(q)&&S.ph==0;
+ let h=`<header><h1 class="brand">${LOGO}Đấu trường 20 câu</h1><span>${TG} <button onclick="if(confirm('Làm lại từ đầu?'))setup()">Làm lại</button></span></header>
+<main class="card"><span class="chip ${gold?'gold':''}">${r.n}${gold?' · Câu hỏi vàng':''}</span> <span class="chip">Câu ${S.qi+1}/20</span>
+<p class="rule">${r.r}${S.qi==15?' Đội vào chung kết: '+S.fin.map(i=>S.teams[i].n).join(', ')+'.':''}${S.qi>=18?' Hệ số ×2.':''}</p>
+<div class="q">${hid?'Các đội chọn mức cược trước. Câu hỏi sẽ hiện khi bạn bấm “Hiện câu hỏi & đếm giờ”.':q[1]}</div>`+
+ (hid?[]:q[2]).map((o,i)=>`<div class="opt ${rev?(i==q[3]?'right':'dim'):''}"><b>${L[i]}</b><span>${o}</span></div>`).join("")+
+ (rev?`<div class="exp"><strong>Đáp án ${L[q[3]]}.</strong> ${q[4]}</div>`:'')+
+ `<div class="bar"><span class="timer ${S.t<=5?'low':''}" id="tm" aria-live="off">${S.t}</span>
+ <button ${S.ph!=0?'disabled':''} onclick="go()">${hid?'Hiện câu hỏi & đếm giờ':'Bắt đầu đếm giờ'}</button>
+ <button class="p" ${S.ph>=2||hid?'disabled':''} onclick="reveal()">Hiện đáp án</button></div>`;
+ if(rev||bet(q)){h+=`<div class="sc"><strong>${rev?'Chấm điểm':'Đặt cược'}${bet(q)?(S.ph==0?' – các đội chọn mức cược trước khi xem câu hỏi':' – đã khóa cược'):''}</strong>`+S.teams.map((t,i)=>{
+  const out=q[0]==4&&!S.fin.includes(i);
+  return `<div class="row"><span>${t.n}</span>`+(out?`<span style="grid-column:2/4;color:var(--mut)">không tính điểm</span>`:
+  `<span class="bets">${bet(q)?[10,20,30].map(b=>`<button class="${S.m[i].b==b?'on':''}" ${S.ph>=1?'disabled':''} onclick="sb(${i},${b})">${b}</button>`).join(" "):''}</span>
+  <span class="jg${rev?'':' h'}"><button class="${S.m[i].r===1?'on':''}" onclick="sr(${i},1)" aria-label="Đúng">Đúng</button> <button class="${S.m[i].r===0?'on bad':''}" onclick="sr(${i},0)" aria-label="Sai">Sai</button></span>`)+`</div>`}).join("")+
+  `<div class="bar" ${rev?'':'style="display:none"'}><button class="p" onclick="commit()">${S.qi==19?'Chốt điểm & xem kết quả':'Chốt điểm & câu tiếp theo'}</button></div></div>`}
+ h+=`</main>`+board();$("app").innerHTML=h}
+function go(){S.ph=1;S.t=15;clearInterval(S.iv);render();S.iv=setInterval(()=>{S.t--;const e=$("tm");if(e){e.textContent=S.t;e.classList.toggle("low",S.t<=5)}if(S.t<=0){clearInterval(S.iv);reveal()}},1000)}
+function reveal(){clearInterval(S.iv);S.ph=2;render()}
+function sb(i,b){S.m[i].b=b;render()}
+function sr(i,v){S.m[i].r=S.m[i].r===v?null:v;render()}
+function commit(){const q=Q[S.qi];S.teams.forEach((t,i)=>{t.s=Math.max(0,t.s+delta(q,i))});S.qi++;reset();render();window.scrollTo(0,0)}
+function end(){const o=[...S.teams].sort((a,b)=>b.s-a.s);
+ $("app").innerHTML=`<header><h1>Kết quả chung cuộc</h1></header><main class="card"><div class="win">Đội thắng: ${o.filter(t=>t.s==o[0].s).map(t=>t.n).join(", ")} (${o[0].s} điểm)</div>
+ <table><tr><th>Hạng</th><th>Đội</th><th>Điểm</th></tr>${o.map((t,k)=>`<tr><td>${k+1}</td><td>${t.n}</td><td>${t.s}</td></tr>`).join("")}</table>
+ <p class="rule">Đội thắng không nhất thiết là đội biết nhiều nhất, mà là đội biết khi nào nên chắc chắn và khi nào nên mạo hiểm.</p>
+ <div class="bar"><button class="p" onclick="setup()">Chơi lại</button></div></main>`}
+setup();
+</script>
+</body>
+</html>
